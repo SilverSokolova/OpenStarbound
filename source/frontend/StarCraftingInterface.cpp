@@ -25,6 +25,7 @@
 #include "StarPlayerInventory.hpp"
 #include "StarPlayerLog.hpp"
 #include "StarMixer.hpp"
+#include "StarLogging.hpp"
 
 namespace Star {
 
@@ -334,6 +335,7 @@ void CraftingPane::updateAvailableRecipes() {
     if (auto selectedCategories = categoriesGroup->checkedButton()) {
       for (auto group : selectedCategories->data().getArray("filter"))
         categoryFilter.add(group.toString());
+        Logger::log(LogLevel::Warn, group.toString());
     }
   }
 
